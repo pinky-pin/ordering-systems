@@ -13,7 +13,7 @@ def resolve_dish_image(filename: str):
         BASE_DIR / "images" / chicken.jpg, BASE_DIR / chicken.jpg,
         BASE_DIR / "images" / donburi.jpg, BASE_DIR / donburi.jpg,
         BASE_DIR / "images" / pork.jpg, BASE_DIR / pork.jpg,
-        ]
+    ]
     for path in candidates:
         if path.exists():
             return str(path)
