@@ -8,11 +8,14 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 
 def resolve_dish_image(filename: str):
-  """先找 images/檔名.jpg，找不到再找儲存庫根目錄的 檔名.jpg"""
+    """先找 images/檔名.jpg，找不到再找儲存庫根目錄的 檔名.jpg"""
+    if not filename:
+        return None
+
+    clean_name = Path(str(filename)).name
     candidates = [
-        BASE_DIR / "images" / chicken.jpg, BASE_DIR / chicken.jpg,
-        BASE_DIR / "images" / donburi.jpg, BASE_DIR / donburi.jpg,
-        BASE_DIR / "images" / pork.jpg, BASE_DIR / pork.jpg,
+        BASE_DIR / "images" / clean_name,
+        BASE_DIR / clean_name,
     ]
     for path in candidates:
         if path.exists():
