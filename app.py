@@ -4,6 +4,9 @@ import database
 from cart import Cart
 import order
 
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
+
 # 初始化資料庫
 database.init_db()
 
