@@ -75,7 +75,28 @@ if page == "🛒 學生線上點餐":
 
             with cols[idx % 2]:
                 with st.container(border=True):
-                    st.image(img_url, use_container_width=True)
+                    def resolve_dish_image(filename: str):
+  """先找 images/檔名.jpg，找不到再找儲存庫根目錄的 檔名.jpg"""
+                        candidates = [
+                        BASE_DIR / "images" / chicken.jpg, BASE_DIR / chicken.jpg,
+                        BASE_DIR / "images" / donburi.jpg, BASE_DIR / donburi.jpg,
+                        BASE_DIR / "images" / pork.jpg, BASE_DIR / pork.jpg,
+                        ]
+                        for path in candidates:
+                          if path.exists():
+                            return str(path)
+                          return None
+
+
+# 假設你原本取得的是檔名（例如 "chicken.jpg"、"donburi.jpg"、"pork.jpg"）
+# 如果 img_url 裡已經包含 "images/"，用 Path(str(img_url)).name 取出純檔名最保險
+clean_name = Path(str(img_url)).name if img_url else ""
+img_path = resolve_dish_image(clean_name)
+
+if img_path:
+  st.image(img_path, use_container_width=True)
+else:
+  st.caption(f"找不到圖片：{clean_name}")
                     st.markdown(f"### {emoji} {name}")
                     st.caption(desc)
 
